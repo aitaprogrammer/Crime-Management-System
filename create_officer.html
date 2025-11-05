@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Officer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    label {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px;
+      background-color: #4CAF50;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      color: #007BFF;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Create Officer</h2>
+    <form action="create_officer.php" method="post">
+      <label for="name">Name:</label>
+      <input type="text" name="name" id="name" placeholder="Enter Officer Name" required>
+      
+      <label for="rank">Rank:</label>
+      <input type="text" name="rank" id="rank" placeholder="Enter Officer Rank" required>
+      
+      <label for="contact">Contact:</label>
+      <input type="text" name="contact" id="contact" placeholder="Enter Contact Number" required>
+      
+      <label for="district">District:</label>
+      <input type="text" name="district" id="district" placeholder="Enter District" required>
+      
+      <label for="password">Password:</label>
+      <input type="password" name="password" id="password" placeholder="Enter Password" required>
+      
+      <button type="submit">Create Officer</button>
+    </form>
+    <a href="admin.html" class="back-link">Back to Dashboard</a>
+  </div>
+</body>
+</html>

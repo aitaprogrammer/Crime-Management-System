@@ -1,0 +1,122 @@
+/* Basic Styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #2ecc71;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px 0;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: white;
+  display: block;
+  font-size: 18px;
+}
+
+.main-panel {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #ffffff;
+}
+
+h1 {
+  color: #2ecc71;
+}
+
+.assign-case {
+  background-color: #3498db;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.assign-case:hover {
+  background-color: #2980b9;
+}
+
+.progress-bar {
+  background-color: #34495e;
+  color: white;
+  padding: 10px;
+  width: 70%;
+  text-align: center;
+}
+
+/* Table Styles */
+.cases-assigned {
+  margin-top: 20px;
+}
+
+.cases-container {
+  margin-top: 20px;
+}
+
+.cases-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+.cases-table th,
+.cases-table td {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.cases-table th {
+  background-color: #2ecc71;
+  color: white;
+  font-weight: bold;
+}
+
+.cases-table td {
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.cases-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.cases-table tr:hover {
+  background-color: #e9f7f3;
+}
+
+.cases-table td:first-child {
+  font-weight: bold;
+}
+
+.no-cases-message {
+  font-size: 18px;
+  color: #e74c3c;
+  text-align: center;
+  margin-top: 20px;
+}

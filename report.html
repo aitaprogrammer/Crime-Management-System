@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Case</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Report a Case Page -->
+    <div class="form-container">
+        <header>
+            <nav>
+                <link rel="stylesheet" href="crime_report.css">
+            </nav>
+        </header>
+        <h2>Report a Case</h2>
+        <form id="reportForm" method="POST" action="submit_report.php">
+            <label for="crimetype">Select Crime Type:</label>
+            <select id="crimetype" name="crimetype" required>
+                <option value="PersonalCrimes">Personal Crimes</option>
+                <option value="CrimesAgainstProperty">Crimes Against Property</option>
+                <option value="WhiteCollarCrimes">White-Collar Crimes</option>
+                <option value="OrganizedCrime">Organized Crime</option>
+                <option value="Cybercrime">Cybercrime</option>
+                <option value="PublicOrderCrimes">Public Order Crimes</option>
+                <option value="EnvironmentalCrimes">Environmental Crimes</option>
+            </select>
+            <br>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Closed">Closed</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+            <br>
+
+            <!-- Crime Scene Section -->
+            <h3>Crime Scene Information</h3>
+            <div id="crimeSceneContainer">
+                <div class="crimeScene">
+                    
+
+                    <label for="scene_location">Scene Location:</label>
+                    <input type="text" name="scene_location[]" placeholder="Enter scene location" required>
+                    <br>
+
+                    <label for="scene_description">Scene Description:</label>
+                    <textarea name="scene_description[]" placeholder="Describe the crime scene" required></textarea>
+                    <br>
+                </div>
+            </div>
+            <button type="button" onclick="addCrimeScene()">Add Another Crime Scene</button>
+            <br>
+
+            <!-- Suspect Information Section -->
+            <h3>Suspect Information</h3>
+            <div id="suspectContainer">
+                <div class="suspect">
+                    <label for="suspect_id">Suspect CNIC:</label>
+                    <input type="text" name="suspect_id[]" placeholder="Enter suspect CNIC">
+                    <br>
+
+                    <label for="suspect_name">Suspect Name:</label>
+                    <input type="text" name="suspect_name[]" placeholder="Enter suspect name" required>
+                    <br>
+
+                    <label for="suspect_age">Suspect Age:</label>
+                    <input type="number" name="suspect_age[]" placeholder="Enter suspect age" required min="1">
+                    <br>
+
+                    <label for="suspect_address">Suspect Address:</label>
+                    <input type="text" name="suspect_address[]" placeholder="Enter suspect address" required>
+                    <br>
+
+                    <label for="suspect_history">Suspect History:</label>
+                    <textarea name="suspect_history[]" placeholder="Enter suspect history" required></textarea>
+                    <br>
+
+                    <label for="suspect_association">Association with Other Crimes:</label>
+                    <textarea name="suspect_association[]" placeholder="Enter association with other crimes"></textarea>
+                    <br>
+                </div>
+            </div>
+            <button type="button" onclick="addSuspect()">Add Another Suspect</button>
+            <br>
+
+            <!-- Victim Information Section -->
+            <h3>Victim Information</h3>
+            <div id="victimContainer">
+                <div class="victim">
+                    <label for="person_id">Person CNIC:</label>
+                    <input type="text" name="person_id[]" placeholder="Enter person CNIC">
+                    <br>
+
+                    <label for="victim_name">Name:</label>
+                    <input type="text" name="victim_name[]" placeholder="Enter victim name" required>
+                    <br>
+
+                    <label for="victim_age">Age:</label>
+                    <input type="number" name="victim_age[]" placeholder="Enter victim age" required min="1">
+                    <br>
+
+                    <label for="victim_contact">Contact:</label>
+                    <input type="text" name="victim_contact[]" placeholder="Enter victim contact" required>
+                    <br>
+
+                    <label for="victim_statement">Statement:</label>
+                    <textarea name="victim_statement[]" placeholder="Enter victim statement" required></textarea>
+                    <br>
+                </div>
+            </div>
+            <button type="button" onclick="addVictim()">Add Another Victim</button>
+            <br>
+
+            <!-- Hidden field for district -->
+            <input type="hidden" id="district" name="district" value="">
+
+            <button type="submit">Submit Report</button>
+        </form>
+    </div>
+
+    <script>
+        // Add a new crime scene
+        function addCrimeScene() {
+            const crimeSceneContainer = document.getElementById("crimeSceneContainer");
+            const newCrimeScene = document.createElement("div");
+            newCrimeScene.classList.add("crimeScene");
+            newCrimeScene.innerHTML = `
+                <label for="scene_id">Scene ID:</label>
+                <input type="text" name="scene_id[]" placeholder="Enter scene ID" required>
+                <br>
+
+                <label for="scene_location">Scene Location:</label>
+                <input type="text" name="scene_location[]" placeholder="Enter scene location" required>
+                <br>
+
+                <label for="scene_description">Scene Description:</label>
+                <textarea name="scene_description[]" placeholder="Describe the crime scene" required></textarea>
+                <br>
+            `;
+            crimeSceneContainer.appendChild(newCrimeScene);
+        }
+
+        // Add a new suspect
+        function addSuspect() {
+            const suspectContainer = document.getElementById("suspectContainer");
+            const newSuspect = document.createElement("div");
+            newSuspect.classList.add("suspect");
+            newSuspect.innerHTML = `
+                <label for="suspect_id">Suspect CNIC:</label>
+                <input type="text" name="suspect_id[]" placeholder="Enter suspect CNIC">
+                <br>
+
+                <label for="suspect_name">Suspect Name:</label>
+                <input type="text" name="suspect_name[]" placeholder="Enter suspect name" required>
+                <br>
+
+                <label for="suspect_age">Suspect Age:</label>
+                <input type="number" name="suspect_age[]" placeholder="Enter suspect age" required min="1">
+                <br>
+
+                <label for="suspect_address">Suspect Address:</label>
+                <input type="text" name="suspect_address[]" placeholder="Enter suspect address" required>
+                <br>
+
+                <label for="suspect_history">Suspect History:</label>
+                <textarea name="suspect_history[]" placeholder="Enter suspect history" required></textarea>
+                <br>
+
+                <label for="suspect_association">Association with Other Crimes:</label>
+                <textarea name="suspect_association[]" placeholder="Enter association with other crimes"></textarea>
+                <br>
+            `;
+            suspectContainer.appendChild(newSuspect);
+        }
+
+        // Add a new victim
+        function addVictim() {
+            const victimContainer = document.getElementById("victimContainer");
+            const newVictim = document.createElement("div");
+            newVictim.classList.add("victim");
+            newVictim.innerHTML = `
+                <label for="person_id">Person CNIC:</label>
+                <input type="text" name="person_id[]" placeholder="Enter person CNIC">
+                <br>
+
+                <label for="victim_name">Name:</label>
+                <input type="text" name="victim_name[]" placeholder="Enter victim name" required>
+                <br>
+
+                <label for="victim_age">Age:</label>
+                <input type="number" name="victim_age[]" placeholder="Enter victim age" required min="1">
+                <br>
+
+                <label for="victim_contact">Contact:</label>
+                <input type="text" name="victim_contact[]" placeholder="Enter victim contact" required>
+                <br>
+
+                <label for="victim_statement">Statement:</label>
+                <textarea name="victim_statement[]" placeholder="Enter victim statement" required></textarea>
+                <br>
+            `;
+            victimContainer.appendChild(newVictim);
+        }
+
+        // Extract query parameter
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramValue = urlParams.get(param);
+            return paramValue ? paramValue.trim() : "";  // Trim any leading/trailing spaces
+        }
+
+        // Set the district value on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            const district = getQueryParam("district");
+            if (district) {
+                document.getElementById("district").value = district; // Ensure only the district name is passed
+            }
+        });
+    </script>
+</body>
+</html>

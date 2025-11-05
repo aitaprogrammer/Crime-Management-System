@@ -1,0 +1,111 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-image: url("pics/crime.jpg"); /* Add your image path here */
+  background-size: cover; /* Ensures the image covers the entire background */
+  background-position: center; /* Centers the image */
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Section */
+header {
+  margin-top: 120px; /* Increased margin-top for header */
+}
+
+header h1 {
+  font-size: 2.5rem;
+}
+
+header p {
+  font-size: 1.2rem;
+  margin-top: 10px; /* Increased margin-top for header subtitle */
+  color: white;
+}
+
+/* Welcome Message */
+.welcome-message {
+  margin-top: 80px; /* Increased margin-top for welcome message */
+}
+
+.welcome-message p {
+  font-size: 1.1rem;
+  color: white;
+}
+
+/* Button Container */
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px; /* Increased margin-top for button container */
+}
+
+.button {
+  text-decoration: none;
+  padding: 15px 25px;
+  margin: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff;
+  border-radius: 8px;
+  transition: all 0.3s;
+  width: 150px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button i {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+/* Button Styles */
+.admin {
+  background-color: #2980b9;
+}
+
+.station-head {
+  background-color: #27ae60;
+}
+
+.officer {
+  background-color: #e67e22;
+}
+
+.reporter {
+  background-color: #7f8c8d;
+}
+
+/* Hover Effects */
+.button:hover {
+  background-color: #34495e;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer Section */
+footer {
+  margin-top: auto;
+  padding: 20px;
+  background: #2c3e50;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #ecf0f1;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
